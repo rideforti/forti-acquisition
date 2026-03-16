@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "dashboard/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/twilio-send", "dest": "/api/twilio-send.js" },
+    { "src": "/api/twilio-messages", "dest": "/api/twilio-messages.js" },
+    { "src": "/api/twilio-numbers", "dest": "/api/twilio-numbers.js" },
+    { "src": "/api/twilio-webhook", "dest": "/api/twilio-webhook.js" },
+    { "src": "/api/sms-sequence-run", "dest": "/api/sms-sequence-run.js" },
+    { "src": "/api/sms-sequence-load", "dest": "/api/sms-sequence-load.js" },
+    { "src": "/api/sms-sequence-status", "dest": "/api/sms-sequence-status.js" },
+    { "src": "/api/sms-campaigns", "dest": "/api/sms-campaigns.js" },
+    { "src": "/api/sendblue-webhook", "dest": "/api/sendblue-webhook.js" },
+    { "src": "/api/instantly-import", "dest": "/api/instantly-import.js" },
+    { "src": "/api/va-tracker", "dest": "/api/va-tracker.js" },
+    { "src": "/api/instantly-webhook", "dest": "/api/instantly-webhook.js" },
+    { "src": "/(.*)", "dest": "/dashboard/$1" }
+  ],
+  "crons": [
+    {
+      "path": "/api/sms-sequence-run",
+      "schedule": "0 14 * * 1-5"
+    }
+  ]
+}

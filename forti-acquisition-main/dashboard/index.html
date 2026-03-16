@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forti — Acquisition Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forti: {
+              bg: '#f5f6f8',
+              card: '#ffffff',
+              border: '#e2e4e9',
+              accent: '#3b82f6',
+              muted: '#6b7280',
+              dark: '#1f2937',
+              green: '#16a34a',
+              red: '#dc2626',
+              yellow: '#d97706',
+              purple: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .tool-card { transition: box-shadow 0.15s ease, transform 0.1s ease; }
+    .tool-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+    .search-results-row:nth-child(even) { background: #f9fafb; }
+    .tab-active { color: #3b82f6; border-color: #3b82f6; font-weight: 600; }
+    .tab-inactive { color: #6b7280; border-color: transparent; }
+    .tab-inactive:hover { color: #1f2937; }
+    .badge-hot { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-warm { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+    .badge-cold { background: #eff6ff; color: #3b82f6; border: 1px solid #bfdbfe; }
+    .stat-card { background: #ffffff; border: 1px solid #e2e4e9; border-radius: 0.75rem; padding: 1rem 1.25rem; }
+    .input-field { background: #f9fafb; border: 1px solid #e2e4e9; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; width: 100%; outline: none; color: #1f2937; transition: border-color 0.15s; }
+    .input-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .input-field::placeholder { color: #9ca3af; }
+    .btn-primary { background: #3b82f6; color: white; font-weight: 500; padding: 0.5rem 1.25rem; border-radius: 0.5rem; font-size: 0.875rem; transition: background 0.15s; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-success { background: #16a34a; color: white; font-weight: 500; padding: 0.5rem 1.25rem; border-radius: 0.5rem; font-size: 0.875rem; transition: background 0.15s; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: white; border: 1px solid #e2e4e9; color: #374151; font-size: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 0.375rem; transition: all 0.15s; }
+    .btn-outline:hover { border-color: #3b82f6; color: #3b82f6; }
+    .section-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; }
+    .card { background: white; border: 1px solid #e2e4e9; border-radius: 0.75rem; }
+    .card-body { padding: 1.25rem; }
+    select.input-field { appearance: auto; }
+    textarea.input-field { resize: none; }
+  </style>
+</head>
+<body class="bg-forti-bg text-forti-dark min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-forti-border px-6 py-4 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight text-forti-dark">Forti Acquisition Hub</h1>
+        <p class="text-forti-muted text-xs mt-0.5">Service provider recruitment — Greater Miami area</p>
+      </div>
+      <nav class="flex gap-1">
+        <button onclick="showSection('outreach')" id="tab-outreach" class="text-sm border-b-2 tab-active px-3 py-2 transition-colors">Outreach</button>
+        <button onclick="showSection('sms')" id="tab-sms" class="text-sm border-b-2 tab-inactive px-3 py-2 transition-colors">SMS</button>
+        <button onclick="showSection('tracker')" id="tab-tracker" class="text-sm border-b-2 tab-inactive px-3 py-2 transition-colors">VA Tracker</button>
+        <button onclick="showSection('deliverables')" id="tab-deliverables" class="text-sm border-b-2 tab-inactive px-3 py-2 transition-colors">Deliverables</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8">
+
+    <!-- ===================== OUTREACH SECTION ===================== -->
+    <div id="section-outreach" class="space-y-8">
+
+      <!-- Quick Links -->
+      <section>
+        <p class="section-label mb-4">Tools</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <a href="https://app.instantly.ai/app/campaigns" target="_blank" class="tool-card card p-6 text-center">
+            <p class="text-3xl mb-3">&#9993;</p>
+            <p class="font-semibold">Instantly</p>
+            <p class="text-sm text-forti-muted mt-1">Email campaigns</p>
+          </a>
+          <a href="#" onclick="showSection('tracker'); return false;" class="tool-card card p-6 text-center">
+            <p class="text-3xl mb-3">&#128203;</p>
+            <p class="font-semibold">VA Tracker</p>
+            <p class="text-sm text-forti-muted mt-1">Lead follow-up</p>
+          </a>
+          <a href="https://dash.d7leadfinder.com" target="_blank" class="tool-card card p-6 text-center">
+            <p class="text-3xl mb-3">&#128269;</p>
+            <p class="font-semibold">D7 Lead Finder</p>
+            <p class="text-sm text-forti-muted mt-1">Lead scraping</p>
+          </a>
+          <a href="#" onclick="showSection('sms'); return false;" class="tool-card card p-6 text-center">
+            <p class="text-3xl mb-3">&#128241;</p>
+            <p class="font-semibold">SMS Panel</p>
+            <p class="text-sm text-forti-muted mt-1">Twilio messaging</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Lead Database -->
+      <section>
+        <p class="section-label mb-4">Lead Database</p>
+        <div class="card p-6">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="stat-card">
+              <p class="text-3xl font-bold text-forti-dark">6,110</p>
+              <p class="text-sm text-forti-muted mt-1">Total leads</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-3xl font-bold text-forti-dark">2,919</p>
+              <p class="text-sm text-forti-muted mt-1">Verified emails</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-3xl font-bold text-forti-dark">6,056</p>
+              <p class="text-sm text-forti-muted mt-1">Phone numbers</p>
+            </div>
+            <div class="stat-card">
+              <p class="text-3xl font-bold text-forti-accent" id="statWaitlist">--</p>
+              <p class="text-sm text-forti-muted mt-1">On waitlist</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-sm bg-gray-50 border border-forti-border text-forti-dark px-3 py-1.5 rounded-full font-medium">Drivers: 2,417</span>
+            <span class="text-sm bg-gray-50 border border-forti-border text-forti-dark px-3 py-1.5 rounded-full font-medium">Security: 2,117</span>
+            <span class="text-sm bg-gray-50 border border-forti-border text-forti-dark px-3 py-1.5 rounded-full font-medium">Rental: 1,034</span>
+            <span class="text-sm bg-gray-50 border border-forti-border text-forti-dark px-3 py-1.5 rounded-full font-medium">Fleet: 542</span>
+          </div>
+          <p class="text-sm text-forti-muted mb-5">Greater Miami area — Ft Lauderdale, Orlando, Hollywood, Homestead, Boca Raton, West Palm Beach + more</p>
+          <div class="pt-5 border-t border-forti-border">
+            <p class="text-sm text-forti-muted mb-3 font-medium">Download lead lists</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="forti_leads_master.csv" download class="btn-outline text-sm px-4 py-2">All Leads (6,110)</a>
+              <a href="forti_leads_validated.csv" download class="btn-outline text-sm px-4 py-2">Verified Emails (2,919)</a>
+              <a href="forti_leads_phone_only.csv" download class="btn-outline text-sm px-4 py-2">Phone Only (3,156)</a>
+              <a href="forti_leads_driver.csv" download class="btn-outline text-sm px-4 py-2">Drivers</a>
+              <a href="forti_leads_security.csv" download class="btn-outline text-sm px-4 py-2">Security</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lead Scraper -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <p class="section-label">Lead Scraper</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-forti-accent px-2 py-0.5 rounded-full border border-blue-100">New City Expansion</span>
+        </div>
+        <div class="card p-6">
+          <p class="text-sm text-forti-muted mb-5">Scrape new leads on demand. Each search uses 1 D7 credit (100/day).</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex-1">
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Keyword</label>
+              <input type="text" id="searchKeyword" placeholder="e.g. limo service, security guards" class="input-field" />
+            </div>
+            <div class="flex-1">
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">City</label>
+              <input type="text" id="searchCity" placeholder="e.g. Miami, Orlando" class="input-field" />
+            </div>
+            <div class="flex items-end">
+              <button onclick="runSearch()" id="searchBtn" class="btn-primary whitespace-nowrap px-6 py-2">Search</button>
+            </div>
+          </div>
+          <div id="searchStatus" class="mt-3 text-sm text-forti-muted hidden"></div>
+          <div id="resultsContainer" class="mt-4 hidden">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-sm font-medium"><span id="resultCount">0</span> leads found</p>
+              <button onclick="downloadCSV()" class="btn-outline">Download CSV</button>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-forti-border">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="bg-gray-50 text-forti-muted text-left">
+                    <th class="px-4 py-3 font-semibold">Business</th>
+                    <th class="px-4 py-3 font-semibold">Email</th>
+                    <th class="px-4 py-3 font-semibold">Phone</th>
+                    <th class="px-4 py-3 font-semibold">City</th>
+                    <th class="px-4 py-3 font-semibold">Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+            </div>
+            <p id="showMoreHint" class="text-xs text-forti-muted mt-2 hidden">Showing first 50. Download CSV for full list.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================== SMS SECTION ===================== -->
+    <div id="section-sms" class="space-y-6 hidden">
+
+      <!-- Connection Status Bar -->
+      <div class="card card-body">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="twilioIndicator" class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+            <div>
+              <p class="text-sm font-semibold" id="twilioConnLabel">Twilio Not Connected</p>
+              <p class="text-xs text-forti-muted" id="twilioPhoneLabel">No phone number configured</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleTwilioConfig()" id="twilioToggleBtn" class="btn-outline">Configure</button>
+            <button onclick="testTwilioConnection()" id="twilioTestBtn" class="btn-outline">Test Connection</button>
+          </div>
+        </div>
+        <div id="twilioConfigPanel" class="hidden mt-4 pt-4 border-t border-forti-border">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Account SID</label>
+              <input type="text" id="twilioSid" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" class="input-field font-mono text-xs" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Auth Token</label>
+              <input type="password" id="twilioToken" placeholder="Your auth token" class="input-field font-mono text-xs" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Phone Number</label>
+              <input type="text" id="twilioPhone" placeholder="+1234567890" class="input-field font-mono text-xs" />
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <button onclick="saveTwilioConfig()" class="btn-primary text-xs">Save Config</button>
+            <span id="twilioStatus" class="text-xs text-forti-muted"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-column: Compose + Stats -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 card card-body">
+          <p class="text-sm font-semibold mb-4">Compose SMS</p>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-forti-muted block mb-1.5 font-medium">To</label>
+                <input type="text" id="smsTo" placeholder="+13015251732" class="input-field font-mono" />
+              </div>
+              <div>
+                <label class="text-xs text-forti-muted block mb-1.5 font-medium">Template</label>
+                <select id="smsTemplate" onchange="loadTemplate()" class="input-field">
+                  <option value="">Custom message</option>
+                  <option value="driver_a">Transportation — Paid Work Hook</option>
+                  <option value="security_a">Security — Paid Work Hook</option>
+                  <option value="fleet">Fleet Partner — Partnership</option>
+                  <option value="followup">Follow-up (any)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Message <span id="charCount" class="text-forti-accent font-normal">(0/320)</span></label>
+              <textarea id="smsBody" rows="4" placeholder="Type your message..." oninput="updateCharCount()" class="input-field" style="resize: vertical;"></textarea>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="sendSMS()" id="sendSmsBtn" class="btn-success">Send SMS</button>
+              <span id="smsResult" class="text-xs text-forti-muted"></span>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="card card-body">
+            <p class="text-xs text-forti-muted font-medium mb-3">Today's Activity</p>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-forti-muted">Sent today</span>
+                <span class="text-lg font-bold" id="smsSentToday">0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-forti-muted">Remaining</span>
+                <span class="text-lg font-bold text-forti-green" id="smsRemaining">100</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-forti-muted">Opt-outs</span>
+                <span class="text-lg font-bold text-forti-red" id="smsOptouts">0</span>
+              </div>
+              <div class="pt-2 border-t border-forti-border">
+                <label class="text-xs text-forti-muted block mb-1.5 font-medium">Daily limit</label>
+                <select id="smsLimit" onchange="saveSmsSettings()" class="input-field text-xs">
+                  <option value="25">25 / day</option>
+                  <option value="50">50 / day</option>
+                  <option value="100" selected>100 / day</option>
+                  <option value="250">250 / day</option>
+                  <option value="0">Unlimited</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-forti-muted leading-relaxed">A2P DLC must be approved before sending. Never send before 8am or after 9pm local time.</p>
+        </div>
+      </div>
+
+      <!-- SMS Campaigns (Editable Templates) -->
+      <div class="card">
+        <div class="card-body border-b border-forti-border">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-semibold">SMS Campaigns</p>
+              <p class="text-xs text-forti-muted mt-0.5">2-step automated sequences. Edit templates below — changes save to the sequence engine.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="loadCampaigns()" class="btn-outline">Refresh</button>
+              <button onclick="toggleSequencePause()" id="seqPauseBtn" class="btn-outline">Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign Editor Tabs -->
+        <div class="card-body border-b border-forti-border">
+          <div class="flex gap-2 mb-4">
+            <button onclick="showCampaign('driver')" id="camp-driver" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-50 text-forti-accent border border-blue-100">Transportation</button>
+            <button onclick="showCampaign('security')" id="camp-security" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-50 text-forti-muted border border-forti-border">Security</button>
+            <button onclick="showCampaign('fleet')" id="camp-fleet" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-50 text-forti-muted border border-forti-border">Fleet & Rental</button>
+          </div>
+
+          <div id="campaignEditor" class="space-y-4">
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Step 1 — Initial Outreach <span class="text-forti-accent">(must include "Reply STOP to opt out")</span></label>
+              <textarea id="campStep1" rows="3" class="input-field font-mono text-xs" style="resize: vertical;"></textarea>
+              <p class="text-[11px] text-forti-muted mt-1"><span id="campStep1Count">0</span> chars</p>
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Step 2 — Follow-up <span class="text-forti-muted font-normal">(sent after delay if no reply)</span></label>
+              <textarea id="campStep2" rows="3" class="input-field font-mono text-xs" style="resize: vertical;"></textarea>
+              <p class="text-[11px] text-forti-muted mt-1"><span id="campStep2Count">0</span> chars</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="saveCampaign()" class="btn-primary text-xs">Save Campaign</button>
+              <span id="campSaveStatus" class="text-xs text-forti-muted"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequence Controls -->
+        <div class="card-body border-b border-forti-border">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-forti-muted font-medium">Daily limit:</label>
+              <select id="seqDailyLimit" onchange="updateSequenceConfig()" class="input-field text-xs w-auto">
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100" selected>100</option>
+                <option value="250">250</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-forti-muted font-medium">Follow-up delay:</label>
+              <select id="seqStepDelay" onchange="updateSequenceConfig()" class="input-field text-xs w-auto">
+                <option value="2">2 days</option>
+                <option value="3" selected>3 days</option>
+                <option value="5">5 days</option>
+                <option value="7">7 days</option>
+              </select>
+            </div>
+            <span id="seqConfigStatus" class="text-xs text-forti-muted"></span>
+          </div>
+        </div>
+
+        <!-- Load Contacts + Stats -->
+        <div class="card-body border-b border-forti-border">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs text-forti-muted font-medium mb-2">Load leads into sequence</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="loadLeadsIntoSequence('driver')" class="text-xs bg-blue-50 text-forti-accent border border-blue-100 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors font-medium">Drivers (2,417)</button>
+                <button onclick="loadLeadsIntoSequence('security')" class="text-xs bg-blue-50 text-forti-accent border border-blue-100 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors font-medium">Security (2,117)</button>
+                <button onclick="loadLeadsIntoSequence('fleet')" class="text-xs bg-blue-50 text-forti-accent border border-blue-100 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors font-medium">Fleet (542)</button>
+              </div>
+              <p id="seqLoadStatus" class="text-xs text-forti-muted mt-2"></p>
+            </div>
+            <div>
+              <p class="text-xs text-forti-muted font-medium mb-2">Sequence stats</p>
+              <div class="flex gap-3 text-xs">
+                <span><strong id="seqTotal">--</strong> loaded</span>
+                <span class="text-forti-green"><strong id="seqActive">--</strong> active</span>
+                <span class="text-forti-accent"><strong id="seqCompleted">--</strong> done</span>
+                <span class="text-forti-yellow"><strong id="seqReplied">--</strong> replied</span>
+                <span class="text-forti-red"><strong id="seqOptouts">--</strong> opted out</span>
+              </div>
+              <div class="flex gap-2 mt-2">
+                <span class="text-[11px] bg-gray-50 border border-forti-border px-2 py-0.5 rounded-full" id="seqStep0">Unsent: --</span>
+                <span class="text-[11px] bg-gray-50 border border-forti-border px-2 py-0.5 rounded-full" id="seqStep1">Step 1: --</span>
+                <span class="text-[11px] bg-gray-50 border border-forti-border px-2 py-0.5 rounded-full" id="seqStep2">Step 2: --</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Queue -->
+        <div id="seqQueueContainer" class="hidden">
+          <div class="card-body">
+            <p class="text-xs text-forti-muted font-medium mb-2">Upcoming sends</p>
+            <div class="overflow-x-auto rounded-lg border border-forti-border">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="bg-gray-50 text-forti-muted text-left">
+                    <th class="px-3 py-2.5 font-semibold">Company</th>
+                    <th class="px-3 py-2.5 font-semibold">Phone</th>
+                    <th class="px-3 py-2.5 font-semibold">Persona</th>
+                    <th class="px-3 py-2.5 font-semibold">Sending</th>
+                    <th class="px-3 py-2.5 font-semibold">Send Date</th>
+                  </tr>
+                </thead>
+                <tbody id="seqQueueBody"></tbody>
+              </table>
+            </div>
+            <p id="seqQueueMore" class="text-xs text-forti-muted mt-1 hidden"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Messages -->
+      <div class="card">
+        <div class="card-body border-b border-forti-border flex items-center justify-between">
+          <p class="text-sm font-semibold">Recent Messages</p>
+          <button onclick="loadMessages()" class="btn-outline">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div id="messagesEmpty" class="text-sm text-forti-muted text-center py-4">
+            Connect Twilio above, then click Refresh to load messages.
+          </div>
+          <div id="messagesContainer" class="hidden overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-forti-muted text-left border-b border-forti-border">
+                  <th class="px-3 py-2.5 font-semibold">Direction</th>
+                  <th class="px-3 py-2.5 font-semibold">To/From</th>
+                  <th class="px-3 py-2.5 font-semibold">Message</th>
+                  <th class="px-3 py-2.5 font-semibold">Status</th>
+                  <th class="px-3 py-2.5 font-semibold">Date</th>
+                </tr>
+              </thead>
+              <tbody id="messagesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== VA TRACKER SECTION ===================== -->
+    <div id="section-tracker" class="space-y-6 hidden">
+
+      <!-- Tracker Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="stat-card">
+          <p class="text-2xl font-bold" id="trackerTotal">0</p>
+          <p class="text-xs text-forti-muted mt-0.5">Total responses</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-2xl font-bold text-forti-red" id="trackerHot">0</p>
+          <p class="text-xs text-forti-muted mt-0.5">HOT</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-2xl font-bold text-forti-yellow" id="trackerWarm">0</p>
+          <p class="text-xs text-forti-muted mt-0.5">WARM</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-2xl font-bold text-forti-accent" id="trackerCold">0</p>
+          <p class="text-xs text-forti-muted mt-0.5">COLD</p>
+        </div>
+      </div>
+
+      <!-- Add Response -->
+      <div class="card">
+        <div class="card-body border-b border-forti-border">
+          <p class="text-sm font-semibold">Log New Response</p>
+          <p class="text-xs text-forti-muted mt-0.5">SMS replies auto-populate here from Twilio. Instantly email replies come in as HOT/WARM/COLD. You can also add manually.</p>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Company Name</label>
+              <input type="text" id="trCompany" placeholder="e.g. ABC Limo Service" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Contact Name</label>
+              <input type="text" id="trContact" placeholder="e.g. John Smith" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Phone</label>
+              <input type="text" id="trPhone" placeholder="+13055551234" class="input-field font-mono" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Email</label>
+              <input type="text" id="trEmail" placeholder="contact@company.com" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Interest Level</label>
+              <select id="trLevel" class="input-field">
+                <option value="HOT">HOT - Interested / Positive</option>
+                <option value="WARM">WARM - Has Questions</option>
+                <option value="COLD">COLD - Not Interested</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Channel</label>
+              <select id="trChannel" class="input-field">
+                <option value="SMS">SMS (Twilio)</option>
+                <option value="Email">Email (Instantly)</option>
+                <option value="Phone">Phone</option>
+                <option value="iMessage">iMessage</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs text-forti-muted block mb-1.5 font-medium">Response Notes</label>
+              <textarea id="trNotes" rows="2" placeholder="What did they say? Any next steps?" class="input-field"></textarea>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button onclick="addResponse()" class="btn-primary">Add Response</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Response List -->
+      <div class="card">
+        <div class="card-body border-b border-forti-border flex items-center justify-between">
+          <p class="text-sm font-semibold">All Responses</p>
+          <div class="flex gap-2">
+            <select id="trackerFilter" onchange="renderTracker()" class="input-field text-xs w-auto">
+              <option value="ALL">All</option>
+              <option value="HOT">HOT only</option>
+              <option value="WARM">WARM only</option>
+              <option value="COLD">COLD only</option>
+            </select>
+            <button onclick="exportTracker()" class="btn-outline">Export CSV</button>
+          </div>
+        </div>
+        <div>
+          <div id="trackerEmpty" class="text-sm text-forti-muted text-center py-8 hidden">
+            No responses logged yet. Add one above when a lead replies.
+          </div>
+          <div id="trackerContainer" class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-forti-muted text-left border-b border-forti-border bg-gray-50">
+                  <th class="px-4 py-2.5 font-semibold">Level</th>
+                  <th class="px-4 py-2.5 font-semibold">Company</th>
+                  <th class="px-4 py-2.5 font-semibold">Contact</th>
+                  <th class="px-4 py-2.5 font-semibold">Phone</th>
+                  <th class="px-4 py-2.5 font-semibold">Channel</th>
+                  <th class="px-4 py-2.5 font-semibold">Notes</th>
+                  <th class="px-4 py-2.5 font-semibold">Date</th>
+                  <th class="px-4 py-2.5 font-semibold"></th>
+                </tr>
+              </thead>
+              <tbody id="trackerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== DELIVERABLES SECTION ===================== -->
+    <div id="section-deliverables" class="space-y-6 hidden">
+
+      <div>
+        <p class="text-sm font-semibold">Project Deliverables</p>
+        <p class="text-xs text-forti-muted mt-1">Everything built for the Forti Acquisition Engine.</p>
+      </div>
+
+      <!-- Downloads -->
+      <div>
+        <p class="section-label mb-3">Downloads</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="deliverableFiles">
+          <a href="forti_leads_master.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#128202;</span>
+            <div>
+              <p class="text-sm font-semibold">Lead Database — Master CSV</p>
+              <p class="text-xs text-forti-muted">6,110 leads across Greater Miami area</p>
+            </div>
+          </a>
+          <a href="forti_leads_validated.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#9989;</span>
+            <div>
+              <p class="text-sm font-semibold">Verified Email Leads</p>
+              <p class="text-xs text-forti-muted">2,919 MX-validated email contacts</p>
+            </div>
+          </a>
+          <a href="forti_leads_phone_only.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#128222;</span>
+            <div>
+              <p class="text-sm font-semibold">Phone-Only Leads</p>
+              <p class="text-xs text-forti-muted">3,156 contacts with phone numbers (no email)</p>
+            </div>
+          </a>
+          <a href="forti_leads_driver.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#128663;</span>
+            <div>
+              <p class="text-sm font-semibold">Driver Leads</p>
+              <p class="text-xs text-forti-muted">2,417 transportation company leads</p>
+            </div>
+          </a>
+          <a href="forti_leads_security.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#128737;</span>
+            <div>
+              <p class="text-sm font-semibold">Security Leads</p>
+              <p class="text-xs text-forti-muted">2,117 security company leads</p>
+            </div>
+          </a>
+          <a href="forti_leads_fleet.csv" download class="tool-card card card-body flex items-start gap-3">
+            <span class="text-lg">&#128666;</span>
+            <div>
+              <p class="text-sm font-semibold">Fleet & Rental Leads</p>
+              <p class="text-xs text-forti-muted">1,576 fleet operator + rental agency leads</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Paste-in Content Blocks -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <p class="section-label">Templates & Content</p>
+          <button onclick="addDeliverable()" class="btn-primary text-xs">+ Add Item</button>
+        </div>
+
+        <div id="deliverableBlocks"></div>
+
+        <!-- Add Form (hidden) -->
+        <div id="addDeliverableForm" class="hidden card card-body space-y-3 mt-3">
+          <div>
+            <label class="text-xs text-forti-muted block mb-1.5 font-medium">Title</label>
+            <input type="text" id="delTitle" placeholder="e.g. Email Campaign 1: Transportation Companies" class="input-field" />
+          </div>
+          <div>
+            <label class="text-xs text-forti-muted block mb-1.5 font-medium">Category</label>
+            <select id="delCategory" class="input-field">
+              <option value="Email">Email Template</option>
+              <option value="SMS">SMS Template</option>
+              <option value="Voicemail">Voicemail Script</option>
+              <option value="Chatbot">Chatbot Flow</option>
+              <option value="SOP">SOP / Documentation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-forti-muted block mb-1.5 font-medium">Content</label>
+            <textarea id="delContent" rows="10" placeholder="Paste the full template, script, or content here..." class="input-field font-mono" style="resize: vertical;"></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveDeliverable()" class="btn-success text-xs">Save</button>
+            <button onclick="cancelDeliverable()" class="btn-outline">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="border-t border-forti-border px-6 py-4 mt-8">
+    <div class="max-w-5xl mx-auto text-xs text-forti-muted">
+      Built by LunoMotion
+    </div>
+  </footer>
+
+  <script>
+    // ===================== NAVIGATION =====================
+    function showSection(name) {
+      ['outreach', 'sms', 'tracker', 'deliverables'].forEach(s => {
+        document.getElementById(`section-${s}`).classList.toggle('hidden', s !== name);
+        document.getElementById(`tab-${s}`).className = s === name
+          ? 'text-sm border-b-2 tab-active px-3 py-2 transition-colors'
+          : 'text-sm border-b-2 tab-inactive px-3 py-2 transition-colors';
+      });
+      // Refresh tracker data when switching to VA Tracker tab
+      if (name === 'tracker') { renderTracker(); startTrackerPolling(); }
+    }
+
+    // ===================== D7 SCRAPER =====================
+    const D7_API_KEY = '8614fb3d70044ac70efa2add8ffd0173_MjIxODU1';
+    const D7_BASE = 'https://dash.d7leadfinder.com/app/api';
+    let currentResults = [];
+
+    async function runSearch() {
+      const keyword = document.getElementById('searchKeyword').value.trim();
+      const city = document.getElementById('searchCity').value.trim();
+      const btn = document.getElementById('searchBtn');
+      const status = document.getElementById('searchStatus');
+      if (!keyword || !city) { status.textContent = 'Enter both a keyword and city.'; status.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.textContent = 'Searching...';
+      status.textContent = 'Submitting search to D7...'; status.classList.remove('hidden');
+      document.getElementById('resultsContainer').classList.add('hidden');
+      try {
+        const searchRes = await fetch(`${D7_BASE}/search/?keyword=${encodeURIComponent(keyword)}&country=US&location=${encodeURIComponent(city)}&key=${D7_API_KEY}`);
+        const searchData = await searchRes.json();
+        if (searchData.error) { status.textContent = `Error: ${searchData.error}`; btn.disabled = false; btn.textContent = 'Search'; return; }
+        const waitSeconds = parseInt(searchData.wait_seconds) || 35;
+        status.textContent = `Fetching results in ${waitSeconds}s...`;
+        await new Promise(r => setTimeout(r, (waitSeconds + 5) * 1000));
+        const results = await (await fetch(`${D7_BASE}/results/?id=${searchData.searchid}&key=${D7_API_KEY}`)).json();
+        if (!Array.isArray(results)) { status.textContent = 'No results found.'; btn.disabled = false; btn.textContent = 'Search'; return; }
+        currentResults = results; displayResults(results);
+        status.textContent = `Found ${results.length} leads for "${keyword}" in ${city}.`;
+      } catch (err) { status.textContent = `Error: ${err.message}`; }
+      btn.disabled = false; btn.textContent = 'Search';
+    }
+
+    function displayResults(results) {
+      const body = document.getElementById('resultsBody');
+      document.getElementById('resultCount').textContent = results.length;
+      body.innerHTML = '';
+      results.slice(0, 50).forEach(lead => {
+        const row = document.createElement('tr');
+        row.className = 'search-results-row border-t border-forti-border';
+        row.innerHTML = `<td class="px-4 py-2.5 font-medium">${lead.name||'--'}</td><td class="px-4 py-2.5 text-forti-muted">${lead.email||'--'}</td><td class="px-4 py-2.5 text-forti-muted">${lead.phone||'--'}</td><td class="px-4 py-2.5 text-forti-muted">${lead.address2||lead.region||'--'}</td><td class="px-4 py-2.5 text-forti-muted">${lead.googlestars?lead.googlestars+'/5':'--'}</td>`;
+        body.appendChild(row);
+      });
+      document.getElementById('showMoreHint').classList.toggle('hidden', results.length <= 50);
+      document.getElementById('resultsContainer').classList.remove('hidden');
+    }
+
+    function downloadCSV() {
+      if (!currentResults.length) return;
+      const headers = ['name','email','phone','website','category','address1','address2','region','zip','googlestars','googlecount'];
+      const csvRows = [headers.join(',')];
+      currentResults.forEach(l => { csvRows.push(headers.map(h => `"${(l[h]||'').toString().replace(/"/g,'""')}"`).join(',')); });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvRows.join('\n')],{type:'text/csv'}));
+      a.download = `forti_leads_${document.getElementById('searchKeyword').value.replace(/\s+/g,'_')}_${document.getElementById('searchCity').value.replace(/\s+/g,'_')}.csv`;
+      a.click();
+    }
+
+    // ===================== TWILIO CONFIG =====================
+    function getTwilioConfig() { return { sid: localStorage.getItem('forti_twilio_sid')||'', token: localStorage.getItem('forti_twilio_token')||'', phone: localStorage.getItem('forti_twilio_phone')||'' }; }
+    function toggleTwilioConfig() { document.getElementById('twilioConfigPanel').classList.toggle('hidden'); }
+
+    function saveTwilioConfig() {
+      localStorage.setItem('forti_twilio_sid', document.getElementById('twilioSid').value.trim());
+      localStorage.setItem('forti_twilio_token', document.getElementById('twilioToken').value.trim());
+      localStorage.setItem('forti_twilio_phone', document.getElementById('twilioPhone').value.trim());
+      document.getElementById('twilioStatus').textContent = 'Saved.';
+      updateTwilioIndicator();
+      setTimeout(() => document.getElementById('twilioStatus').textContent = '', 3000);
+    }
+
+    function loadTwilioConfig() {
+      const cfg = getTwilioConfig();
+      document.getElementById('twilioSid').value = cfg.sid;
+      document.getElementById('twilioToken').value = cfg.token;
+      document.getElementById('twilioPhone').value = cfg.phone;
+      updateTwilioIndicator();
+    }
+
+    function updateTwilioIndicator() {
+      const cfg = getTwilioConfig();
+      const ind = document.getElementById('twilioIndicator');
+      const lbl = document.getElementById('twilioConnLabel');
+      const ph = document.getElementById('twilioPhoneLabel');
+      if (cfg.sid && cfg.token && cfg.phone) { ind.className='w-2.5 h-2.5 rounded-full bg-green-500'; lbl.textContent='Twilio Connected'; ph.textContent=cfg.phone; }
+      else if (cfg.sid) { ind.className='w-2.5 h-2.5 rounded-full bg-yellow-400'; lbl.textContent='Partially Configured'; ph.textContent='Missing credentials'; }
+      else { ind.className='w-2.5 h-2.5 rounded-full bg-gray-300'; lbl.textContent='Twilio Not Connected'; ph.textContent='No phone number configured'; }
+    }
+
+    async function testTwilioConnection() {
+      const cfg = getTwilioConfig();
+      if (!cfg.sid || !cfg.token) { document.getElementById('twilioConnLabel').textContent = 'Enter SID and Token first'; return; }
+      const btn = document.getElementById('twilioTestBtn'); btn.textContent = 'Testing...'; btn.disabled = true;
+      try {
+        const data = await (await fetch(`/api/twilio-numbers?twilio_sid=${encodeURIComponent(cfg.sid)}&twilio_token=${encodeURIComponent(cfg.token)}`)).json();
+        if (data.error) { document.getElementById('twilioConnLabel').textContent = `Error: ${data.error}`; document.getElementById('twilioIndicator').className='w-2.5 h-2.5 rounded-full bg-red-500'; }
+        else { const nums = data.numbers||[]; document.getElementById('twilioIndicator').className='w-2.5 h-2.5 rounded-full bg-green-500'; document.getElementById('twilioConnLabel').textContent = `Connected — ${nums.length} number(s)`; }
+      } catch (err) { document.getElementById('twilioConnLabel').textContent = `Error: ${err.message}`; }
+      btn.textContent = 'Test Connection'; btn.disabled = false;
+    }
+
+    // ===================== SMS SETTINGS =====================
+    function saveSmsSettings() { localStorage.setItem('forti_sms_limit', document.getElementById('smsLimit').value); updateSmsCounters(); }
+    function getSmsLimit() { return parseInt(localStorage.getItem('forti_sms_limit')||'100'); }
+    function getSmsSentToday() { return parseInt(localStorage.getItem(`forti_sms_sent_${new Date().toISOString().slice(0,10)}`)||'0'); }
+    function incrementSmsSent() { const k=`forti_sms_sent_${new Date().toISOString().slice(0,10)}`; localStorage.setItem(k,(getSmsSentToday()+1).toString()); updateSmsCounters(); }
+    function updateSmsCounters() {
+      const sent=getSmsSentToday(), limit=getSmsLimit();
+      document.getElementById('smsSentToday').textContent=sent;
+      document.getElementById('smsRemaining').textContent=limit===0?'No limit':Math.max(0,limit-sent);
+      document.getElementById('smsLimit').value=limit||'0';
+    }
+
+    // ===================== SMS TEMPLATES =====================
+    const SMS_TEMPLATES = {
+      driver_a: `Hi {{firstName}}, this is {{senderName}} from Forti. We're a premium rideshare platform in Miami looking to send paid ride requests to companies like {{companyName}}. Free to join. Interested? {{waitlistURL}} Reply STOP to opt out`,
+      security_a: `Hi {{firstName}}, this is {{senderName}} from Forti. We're an on-demand security platform in Miami looking to send paid protection gigs to companies like {{companyName}}. Free to join. {{waitlistURL}} Reply STOP to opt out`,
+      fleet: `Hi {{firstName}}, this is {{senderName}} from Forti -- a premium rideshare launching in Miami. We want to send paid ride work to {{companyName}}'s fleet. Free to join. Worth a quick chat? {{waitlistURL}} Reply STOP to opt out`,
+      followup: `Hey {{firstName}}, following up -- Forti is launching in Miami next month. We're looking for companies to send paid work to. Free for {{companyName}} to join: {{waitlistURL}}`,
+    };
+    function loadTemplate() { const k=document.getElementById('smsTemplate').value; if(k&&SMS_TEMPLATES[k]) document.getElementById('smsBody').value=SMS_TEMPLATES[k]; updateCharCount(); }
+    function updateCharCount() {
+      const len=document.getElementById('smsBody').value.length, el=document.getElementById('charCount');
+      el.textContent=`(${len}/320)`;
+      el.className=len>320?'text-forti-red font-normal':len>160?'text-forti-yellow font-normal':'text-forti-accent font-normal';
+    }
+
+    // ===================== SEND SMS =====================
+    async function sendSMS() {
+      const cfg=getTwilioConfig();
+      if(!cfg.sid||!cfg.token||!cfg.phone){document.getElementById('smsResult').textContent='Configure Twilio first.';return;}
+      const limit=getSmsLimit();
+      if(limit>0&&getSmsSentToday()>=limit){document.getElementById('smsResult').textContent=`Daily limit reached (${limit}).`;return;}
+      const to=document.getElementById('smsTo').value.trim(), message=document.getElementById('smsBody').value.trim();
+      if(!to||!message){document.getElementById('smsResult').textContent='Enter a phone number and message.';return;}
+      const btn=document.getElementById('sendSmsBtn'); btn.textContent='Sending...'; btn.disabled=true;
+      try {
+        const data = await (await fetch('/api/twilio-send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to,message,from_number:cfg.phone,twilio_sid:cfg.sid,twilio_token:cfg.token})})).json();
+        if(data.error){document.getElementById('smsResult').textContent=`Error: ${data.error}`;}
+        else{incrementSmsSent();document.getElementById('smsResult').textContent=`Sent! (${data.status})`;document.getElementById('smsTo').value='';document.getElementById('smsBody').value='';updateCharCount();}
+      } catch(err){document.getElementById('smsResult').textContent=`Error: ${err.message}`;}
+      btn.textContent='Send SMS'; btn.disabled=false;
+    }
+
+    // ===================== MESSAGES =====================
+    async function loadMessages() {
+      const cfg=getTwilioConfig();
+      if(!cfg.sid||!cfg.token){document.getElementById('messagesEmpty').textContent='Configure Twilio first.';return;}
+      document.getElementById('messagesEmpty').textContent='Loading...';
+      try {
+        const data = await (await fetch(`/api/twilio-messages?twilio_sid=${encodeURIComponent(cfg.sid)}&twilio_token=${encodeURIComponent(cfg.token)}&limit=50`)).json();
+        if(data.error){document.getElementById('messagesEmpty').textContent=`Error: ${data.error}`;return;}
+        const msgs=data.messages||[];
+        if(!msgs.length){document.getElementById('messagesEmpty').textContent='No messages found.';return;}
+        document.getElementById('messagesEmpty').classList.add('hidden');
+        document.getElementById('messagesContainer').classList.remove('hidden');
+        const body=document.getElementById('messagesBody'); body.innerHTML='';
+        msgs.forEach(m=>{const row=document.createElement('tr');row.className='border-t border-forti-border';const dir=m.direction==='inbound'?'IN':'OUT';const dirClass=m.direction==='inbound'?'text-forti-green font-semibold':'text-forti-accent font-semibold';const contact=m.direction==='inbound'?m.from:m.to;const date=m.date?new Date(m.date).toLocaleDateString():'--';const preview=(m.body||'').slice(0,80)+((m.body||'').length>80?'...':'');row.innerHTML=`<td class="px-3 py-2.5 ${dirClass}">${dir}</td><td class="px-3 py-2.5 font-mono text-xs">${contact}</td><td class="px-3 py-2.5 text-forti-muted">${preview}</td><td class="px-3 py-2.5 text-forti-muted">${m.status}</td><td class="px-3 py-2.5 text-forti-muted">${date}</td>`;body.appendChild(row);});
+      } catch(err){document.getElementById('messagesEmpty').textContent=`Error: ${err.message}`;}
+    }
+
+    // ===================== VA TRACKER (API-backed) =====================
+    let trackerData = []; // cached in memory, fetched from API
+    let trackerLoading = false;
+
+    async function fetchTrackerData() {
+      try {
+        trackerLoading = true;
+        const resp = await fetch(`${API_BASE}/api/va-tracker`);
+        const json = await resp.json();
+        trackerData = json.entries || [];
+        return json;
+      } catch (err) {
+        console.error('Failed to fetch VA tracker:', err);
+        // Fallback to localStorage if API is down
+        trackerData = JSON.parse(localStorage.getItem('forti_tracker') || '[]');
+        return { entries: trackerData, counts: { total: trackerData.length, hot: trackerData.filter(r=>r.level==='HOT').length, warm: trackerData.filter(r=>r.level==='WARM').length, cold: trackerData.filter(r=>r.level==='COLD').length } };
+      } finally {
+        trackerLoading = false;
+      }
+    }
+
+    async function addResponse() {
+      const company=document.getElementById('trCompany').value.trim(),contact=document.getElementById('trContact').value.trim(),level=document.getElementById('trLevel').value,phone=document.getElementById('trPhone').value.trim(),email=document.getElementById('trEmail').value.trim(),channel=document.getElementById('trChannel').value,notes=document.getElementById('trNotes').value.trim();
+      if(!company&&!contact){alert('Enter at least a company or contact name.');return;}
+      try {
+        await fetch(`${API_BASE}/api/va-tracker`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ level, company, contact, phone, email, channel, notes }),
+        });
+        document.getElementById('trCompany').value='';document.getElementById('trContact').value='';document.getElementById('trPhone').value='';document.getElementById('trEmail').value='';document.getElementById('trNotes').value='';
+        await renderTracker();
+      } catch (err) {
+        alert('Failed to save — check API connection.');
+        console.error(err);
+      }
+    }
+
+    async function deleteResponse(id) {
+      try {
+        await fetch(`${API_BASE}/api/va-tracker?id=${id}`, { method: 'DELETE' });
+        await renderTracker();
+      } catch (err) {
+        console.error('Delete failed:', err);
+      }
+    }
+
+    async function renderTracker() {
+      const json = await fetchTrackerData();
+      const data = trackerData;
+      const filter = document.getElementById('trackerFilter').value;
+      const filtered = filter === 'ALL' ? data : data.filter(r => r.level === filter);
+
+      // Update counts
+      const counts = json.counts || {};
+      document.getElementById('trackerTotal').textContent = counts.total || data.length;
+      document.getElementById('trackerHot').textContent = counts.hot || data.filter(r=>r.level==='HOT').length;
+      document.getElementById('trackerWarm').textContent = counts.warm || data.filter(r=>r.level==='WARM').length;
+      document.getElementById('trackerCold').textContent = counts.cold || data.filter(r=>r.level==='COLD').length;
+
+      if (!data.length) {
+        document.getElementById('trackerEmpty').classList.remove('hidden');
+        document.getElementById('trackerContainer').classList.add('hidden');
+        return;
+      }
+      document.getElementById('trackerEmpty').classList.add('hidden');
+      document.getElementById('trackerContainer').classList.remove('hidden');
+
+      const body = document.getElementById('trackerBody');
+      body.innerHTML = '';
+      filtered.forEach(r => {
+        const row = document.createElement('tr');
+        row.className = 'border-t border-forti-border hover:bg-gray-50 transition-colors';
+        const badge = r.level === 'HOT' ? 'badge-hot' : r.level === 'WARM' ? 'badge-warm' : 'badge-cold';
+        const notes = (r.notes || '').slice(0, 60) + ((r.notes || '').length > 60 ? '...' : '');
+        row.innerHTML = `<td class="px-4 py-2.5"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${badge}">${r.level}</span></td><td class="px-4 py-2.5 font-medium">${r.company||'--'}</td><td class="px-4 py-2.5">${r.contact||'--'}</td><td class="px-4 py-2.5 font-mono text-forti-muted text-xs">${r.phone||r.email||'--'}</td><td class="px-4 py-2.5 text-forti-muted">${r.channel}</td><td class="px-4 py-2.5 text-forti-muted">${notes}</td><td class="px-4 py-2.5 text-forti-muted">${r.date}</td><td class="px-4 py-2.5"><button onclick="deleteResponse('${r.id}')" class="text-forti-muted hover:text-forti-red text-xs transition-colors">x</button></td>`;
+        body.appendChild(row);
+      });
+    }
+
+    function exportTracker() {
+      if (!trackerData.length) return;
+      const headers = ['date','level','company','contact','phone','email','channel','notes'];
+      const csvRows = [headers.join(',')];
+      trackerData.forEach(r => { csvRows.push(headers.map(h => `"${(r[h]||'').toString().replace(/"/g,'""')}"`).join(',')); });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csvRows.join('\n')], { type: 'text/csv' }));
+      a.download = `forti_va_tracker_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    // Auto-refresh tracker every 30 seconds when visible
+    let trackerInterval = null;
+    function startTrackerPolling() {
+      if (trackerInterval) clearInterval(trackerInterval);
+      trackerInterval = setInterval(() => {
+        if (document.getElementById('section-tracker') && !document.getElementById('section-tracker').classList.contains('hidden')) {
+          renderTracker();
+        }
+      }, 30000);
+    }
+
+    // ===================== SMS CAMPAIGNS =====================
+    const API_BASE = window.location.origin;
+    let campaigns = {};
+    let currentCampaignPersona = 'driver';
+    let sequencePaused = false;
+
+    function today(){return new Date().toISOString().slice(0,10);}
+
+    async function loadCampaigns() {
+      try {
+        const data = await (await fetch(`${API_BASE}/api/sms-campaigns`)).json();
+        campaigns = data.campaigns || {};
+        showCampaign(currentCampaignPersona);
+      } catch(err) {
+        // Use defaults if Redis not available
+        campaigns = {
+          driver: { name:'Transportation Companies', step1:'Hi {{name}}, this is Forti. We\'re a premium rideshare platform in Miami looking to send paid ride requests to companies like {{company}}. Free to join, add your drivers, get bookings. Interested? {{waitlistURL}} Reply STOP to opt out', step2:'Hey {{name}}, following up -- Forti is launching in Miami next month with Miami Music Week. We need transportation companies to handle premium ride demand. Free for {{company}} to join: {{waitlistURL}}' },
+          security: { name:'Security Companies', step1:'Hi {{name}}, this is Forti. We\'re an on-demand security platform in Miami looking to send paid protection gigs to companies like {{company}}. Free to join. {{waitlistURL}} Reply STOP to opt out', step2:'Hey {{name}}, following up on Forti -- we send paid security gigs to companies like {{company}} in Miami. Free to join, add your guards, start getting work. {{waitlistURL}}' },
+          fleet: { name:'Fleet & Rental Partners', step1:'Hi {{name}}, this is Forti -- a premium rideshare launching in Miami. We want to send paid ride work to {{company}}\'s fleet. Free to join. Worth a quick chat? {{waitlistURL}} Reply STOP to opt out', step2:'Hey {{name}}, circling back -- Forti brings premium ride demand, {{company}} brings the fleet. Your drivers earn more. Free to join: {{waitlistURL}}' },
+        };
+        showCampaign(currentCampaignPersona);
+      }
+    }
+
+    function showCampaign(persona) {
+      currentCampaignPersona = persona;
+      const camp = campaigns[persona] || {};
+      document.getElementById('campStep1').value = camp.step1 || '';
+      document.getElementById('campStep2').value = camp.step2 || '';
+      document.getElementById('campStep1Count').textContent = (camp.step1||'').length;
+      document.getElementById('campStep2Count').textContent = (camp.step2||'').length;
+      // Update tab styles
+      ['driver','security','fleet'].forEach(p => {
+        const el = document.getElementById(`camp-${p}`);
+        if(p===persona) { el.className='text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-50 text-forti-accent border border-blue-100'; }
+        else { el.className='text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-50 text-forti-muted border border-forti-border'; }
+      });
+    }
+
+    // Live char count on campaign textareas
+    document.getElementById('campStep1').addEventListener('input', function(){ document.getElementById('campStep1Count').textContent = this.value.length; });
+    document.getElementById('campStep2').addEventListener('input', function(){ document.getElementById('campStep2Count').textContent = this.value.length; });
+
+    async function saveCampaign() {
+      const step1 = document.getElementById('campStep1').value;
+      const step2 = document.getElementById('campStep2').value;
+      try {
+        await fetch(`${API_BASE}/api/sms-campaigns`, {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ persona: currentCampaignPersona, step1, step2 }),
+        });
+        document.getElementById('campSaveStatus').textContent = 'Saved!';
+        setTimeout(()=>document.getElementById('campSaveStatus').textContent='', 3000);
+      } catch(err) {
+        document.getElementById('campSaveStatus').textContent = `Error: ${err.message}`;
+      }
+    }
+
+    // ===================== SMS SEQUENCE =====================
+    async function syncRepliesToTracker(repliedContacts) {
+      const existing = new Set(trackerData.map(r => r.phone));
+      let added = 0;
+      for (const c of repliedContacts) {
+        if (existing.has(c.phone)) continue;
+        const level = c.replyClassification === 'positive' ? 'HOT' : c.replyClassification === 'question' ? 'WARM' : 'COLD';
+        try {
+          await fetch(`${API_BASE}/api/va-tracker`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level, company: c.company || '', contact: c.name || '', phone: c.phone, channel: 'SMS', notes: c.replyText || `Auto-added: ${c.replyClassification} reply` }),
+          });
+          added++;
+        } catch (err) { console.error('Sync reply failed:', err); }
+      }
+      if (added > 0) await renderTracker();
+    }
+
+    async function loadSequenceStatus() {
+      try {
+        const data = await (await fetch(`${API_BASE}/api/sms-sequence-status`)).json();
+        if(data.error) return;
+        const s=data.stats;
+        document.getElementById('seqTotal').textContent=s.totalContacts||0;
+        document.getElementById('seqActive').textContent=s.active||0;
+        document.getElementById('seqCompleted').textContent=s.completed||0;
+        document.getElementById('seqReplied').textContent=s.replied||0;
+        document.getElementById('seqOptouts').textContent=s.totalOptouts||0;
+        document.getElementById('seqStep0').textContent=`Unsent: ${s.step0||0}`;
+        document.getElementById('seqStep1').textContent=`Step 1: ${s.step1||0}`;
+        document.getElementById('seqStep2').textContent=`Step 2: ${s.step2||0}`;
+        if(data.config){document.getElementById('seqDailyLimit').value=data.config.dailyLimit||100;document.getElementById('seqStepDelay').value=data.config.stepDelayDays||3;sequencePaused=data.config.paused||false;document.getElementById('seqPauseBtn').textContent=sequencePaused?'Resume':'Pause';}
+        if(data.upcomingQueue&&data.upcomingQueue.length>0){
+          document.getElementById('seqQueueContainer').classList.remove('hidden');
+          const body=document.getElementById('seqQueueBody');body.innerHTML='';
+          data.upcomingQueue.slice(0,30).forEach(c=>{const row=document.createElement('tr');row.className='border-t border-forti-border hover:bg-gray-50';const isToday=c.nextSendDate==='Next run'||c.nextSendDate<=today();row.innerHTML=`<td class="px-3 py-2.5 font-medium">${c.company||c.name||'--'}</td><td class="px-3 py-2.5 font-mono text-forti-muted text-xs">${c.phone}</td><td class="px-3 py-2.5 text-forti-muted">${c.persona}</td><td class="px-3 py-2.5">Step ${c.nextStep}/2</td><td class="px-3 py-2.5 ${isToday?'text-forti-green font-semibold':'text-forti-muted'}">${c.nextSendDate}</td>`;body.appendChild(row);});
+          if(data.upcomingQueue.length>30){document.getElementById('seqQueueMore').textContent=`+ ${data.upcomingQueue.length-30} more`;document.getElementById('seqQueueMore').classList.remove('hidden');}
+        }
+        if(data.repliedContacts&&data.repliedContacts.length>0) syncRepliesToTracker(data.repliedContacts);
+      } catch(err){document.getElementById('seqTotal').textContent='N/A';console.log('Sequence status not available');}
+    }
+
+    async function toggleSequencePause() {
+      sequencePaused=!sequencePaused;
+      try{await fetch(`${API_BASE}/api/sms-sequence-status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paused:sequencePaused})});document.getElementById('seqPauseBtn').textContent=sequencePaused?'Resume':'Pause';document.getElementById('seqConfigStatus').textContent=sequencePaused?'Paused.':'Resumed.';}
+      catch(err){document.getElementById('seqConfigStatus').textContent=`Error: ${err.message}`;}
+    }
+
+    async function updateSequenceConfig() {
+      try{await fetch(`${API_BASE}/api/sms-sequence-status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dailyLimit:parseInt(document.getElementById('seqDailyLimit').value),stepDelayDays:parseInt(document.getElementById('seqStepDelay').value)})});document.getElementById('seqConfigStatus').textContent='Saved.';setTimeout(()=>document.getElementById('seqConfigStatus').textContent='',3000);}
+      catch(err){document.getElementById('seqConfigStatus').textContent=`Error: ${err.message}`;}
+    }
+
+    async function loadLeadsIntoSequence(persona) {
+      const status=document.getElementById('seqLoadStatus'); status.textContent=`Loading ${persona} leads...`;
+      try {
+        const csvFile=persona==='fleet'?'forti_leads_fleet.csv':persona==='security'?'forti_leads_security.csv':'forti_leads_driver.csv';
+        const csvText=await(await fetch(csvFile)).text();const lines=csvText.trim().split('\n');const headers=lines[0].split(',');
+        const phoneIdx=headers.indexOf('phone'),nameIdx=headers.indexOf('name');
+        if(phoneIdx===-1){status.textContent='Error: CSV missing phone column.';return;}
+        const contacts=[];
+        for(let i=1;i<lines.length;i++){const vals=lines[i].match(/(".*?"|[^,]*),?/g)||[];const clean=vals.map(v=>v.replace(/^"|"$/g,'').replace(/,$/,''));const phone=clean[phoneIdx]?.trim();if(!phone)continue;contacts.push({phone,name:clean[nameIdx]?.trim()||'',company:clean[nameIdx]?.trim()||'',persona});}
+        status.textContent=`Sending ${contacts.length} contacts...`;
+        let totalLoaded=0;
+        for(let i=0;i<contacts.length;i+=100){const batch=contacts.slice(i,i+100);const data=await(await fetch(`${API_BASE}/api/sms-sequence-load`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contacts:batch})})).json();if(data.results) totalLoaded+=data.results.loaded;}
+        status.textContent=`Done! ${totalLoaded} loaded, ${contacts.length-totalLoaded} skipped.`;
+        loadSequenceStatus();
+      } catch(err){status.textContent=`Error: ${err.message}`;}
+    }
+
+    // ===================== DELIVERABLES =====================
+    function getDeliverables(){return JSON.parse(localStorage.getItem('forti_deliverables')||'[]');}
+    function saveDeliverables(d){localStorage.setItem('forti_deliverables',JSON.stringify(d));}
+    function addDeliverable(){document.getElementById('addDeliverableForm').classList.remove('hidden');document.getElementById('delTitle').value='';document.getElementById('delContent').value='';document.getElementById('delTitle').focus();}
+    function cancelDeliverable(){document.getElementById('addDeliverableForm').classList.add('hidden');}
+
+    function saveDeliverable() {
+      const title=document.getElementById('delTitle').value.trim(),category=document.getElementById('delCategory').value,content=document.getElementById('delContent').value.trim();
+      if(!title||!content){alert('Enter a title and content.');return;}
+      const data=getDeliverables();data.unshift({id:Date.now(),title,category,content,date:new Date().toISOString().slice(0,10)});
+      saveDeliverables(data);cancelDeliverable();renderDeliverables();
+    }
+
+    function deleteDeliverable(id){if(!confirm('Remove this deliverable?'))return;saveDeliverables(getDeliverables().filter(d=>d.id!==id));renderDeliverables();}
+    function copyDeliverable(id){const item=getDeliverables().find(d=>d.id===id);if(item){navigator.clipboard.writeText(item.content);const btn=document.querySelector(`[data-copy="${id}"]`);if(btn){btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',2000);}}}
+    function toggleDeliverable(id){document.getElementById(`del-content-${id}`).classList.toggle('hidden');}
+
+    function renderDeliverables() {
+      const data=getDeliverables();const container=document.getElementById('deliverableBlocks');
+      if(!data.length){container.innerHTML='<p class="text-sm text-forti-muted py-4">No items yet. Click "+ Add Item" to paste in templates, scripts, or docs.</p>';return;}
+      const cc={Email:'bg-blue-50 text-forti-accent border-blue-100',SMS:'bg-green-50 text-forti-green border-green-100',Voicemail:'bg-amber-50 text-forti-yellow border-amber-100',Chatbot:'bg-purple-50 text-forti-purple border-purple-100',SOP:'bg-gray-50 text-forti-muted border-gray-200',Other:'bg-gray-50 text-forti-muted border-gray-200'};
+      container.innerHTML=data.map(d=>`<div class="card overflow-hidden mb-3"><div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleDeliverable(${d.id})"><div class="flex items-center gap-3"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${cc[d.category]||cc.Other}">${d.category}</span><span class="text-sm font-medium">${d.title}</span></div><div class="flex items-center gap-2"><span class="text-xs text-forti-muted">${d.date}</span><button data-copy="${d.id}" onclick="event.stopPropagation();copyDeliverable(${d.id})" class="btn-outline text-[11px]">Copy</button><button onclick="event.stopPropagation();deleteDeliverable(${d.id})" class="text-xs text-forti-muted hover:text-forti-red px-1 transition-colors">x</button></div></div><div id="del-content-${d.id}" class="hidden border-t border-forti-border px-4 py-3 bg-gray-50"><pre class="text-xs text-forti-dark whitespace-pre-wrap font-mono leading-relaxed">${d.content.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre></div></div>`).join('');
+    }
+
+    // ===================== SEED TEST DATA =====================
+    // seedTestResponses removed — VA tracker now backed by Redis API.
+    // Real responses flow in from Twilio + Instantly webhooks automatically.
+    function seedTestResponses() { /* no-op — data comes from API */ }
+
+    function seedDefaultDeliverables() {
+      const data = getDeliverables();
+      const hasEmail = data.some(d => d.title.includes('Email Campaign'));
+      const hasSMS = data.some(d => d.title.includes('SMS Sequence'));
+      if (hasEmail && hasSMS) return;
+
+      if (!hasEmail) {
+        data.push({
+          id: 900001,
+          title: 'Email Campaign Templates (3 Campaigns)',
+          category: 'Email',
+          content: `CAMPAIGN 1: TRANSPORTATION COMPANIES\n\nSubject: We want to send paid ride requests to {{companyName}}\n\nHi {{firstName}},\n\nI'm with Forti — a premium rideshare platform launching in Miami. We're looking for professional transportation companies to receive paid ride requests from our platform.\n\nHow it works: You sign up (free), add your drivers, and we send premium ride bookings directly to your team. Better rates than Uber/Lyft, premium clients only.\n\nWould {{companyName}} be open to receiving paid ride work from us?\n\nHere's the quick signup: {{waitlistURL}}\n\nBest,\n{{senderName}}\nForti\n\n---\n\nCAMPAIGN 2: SECURITY COMPANIES\n\nSubject: Paid security gigs for {{companyName}}'s team\n\nHi {{firstName}},\n\nForti is an on-demand security platform launching in Miami. We connect security companies with premium protection gigs — events, executive protection, VIP security.\n\nWe're looking for companies like {{companyName}} to handle paid security work from our platform. Free to join, your guards pick their gigs.\n\nInterested? {{waitlistURL}}\n\nBest,\n{{senderName}}\n\n---\n\nCAMPAIGN 3: FLEET & RENTAL PARTNERS\n\nSubject: Partnership opportunity — Forti x {{companyName}}\n\nHi {{firstName}},\n\nForti is a premium rideshare launching in Miami ahead of Miami Music Week. We're looking for fleet partners to handle high-demand premium ride requests.\n\nYour fleet, our premium demand. Free to join. Worth a quick chat?\n\n{{waitlistURL}}\n\n{{senderName}}`,
+          date: '2026-02-22',
+        });
+      }
+
+      if (!hasSMS) {
+        data.push({
+          id: 900002,
+          title: 'SMS Sequence Templates (2-Step)',
+          category: 'SMS',
+          content: `TRANSPORTATION COMPANIES\n\nStep 1: Hi {{name}}, this is Forti. We're a premium rideshare platform in Miami looking to send paid ride requests to companies like {{company}}. Free to join, add your drivers, get bookings. Interested? {{waitlistURL}} Reply STOP to opt out\n\nStep 2 (follow-up): Hey {{name}}, following up -- Forti is launching in Miami next month with Miami Music Week. We need transportation companies to handle premium ride demand. Free for {{company}} to join: {{waitlistURL}}\n\n---\n\nSECURITY COMPANIES\n\nStep 1: Hi {{name}}, this is Forti. We're an on-demand security platform in Miami looking to send paid protection gigs to companies like {{company}}. Free to join. {{waitlistURL}} Reply STOP to opt out\n\nStep 2 (follow-up): Hey {{name}}, following up on Forti -- we send paid security gigs to companies like {{company}} in Miami. Free to join, add your guards, start getting work. {{waitlistURL}}\n\n---\n\nFLEET & RENTAL\n\nStep 1: Hi {{name}}, this is Forti -- a premium rideshare launching in Miami. We want to send paid ride work to {{company}}'s fleet. Free to join. Worth a quick chat? {{waitlistURL}} Reply STOP to opt out\n\nStep 2 (follow-up): Hey {{name}}, circling back -- Forti brings premium ride demand, {{company}} brings the fleet. Your drivers earn more. Free to join: {{waitlistURL}}`,
+          date: '2026-02-22',
+        });
+      }
+
+      saveDeliverables(data);
+    }
+
+    // ===================== INIT =====================
+    seedTestResponses();
+    seedDefaultDeliverables();
+    loadTwilioConfig();
+    updateSmsCounters();
+    renderTracker();
+    startTrackerPolling();
+    renderDeliverables();
+    loadCampaigns();
+    loadSequenceStatus();
+  </script>
+</body>
+</html>

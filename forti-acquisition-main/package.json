@@ -1,0 +1,14 @@
+{
+  "name": "forti-acquisition",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "import-leads": "node api/instantly-import.js",
+    "test-webhook": "node api/sendblue-webhook.js --test",
+    "pull-leads": "python3 scripts/pull_d7_results.py",
+    "validate-emails": "python3 scripts/validate_emails.py"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
+  }
+}
